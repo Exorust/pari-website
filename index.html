@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Parinita Aroori — Physician & Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Barlow+Condensed:wght@500;700;800;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #fef8f2;
+      --cream-2:    #fdf3ea;
+      --yellow:     #f4cc5a;
+      --yellow-lt:  #fdf3cc;
+      --pink:       #e9a8b8;
+      --pink-lt:    #fce8ef;
+      --pink-deep:  #c45e7a;
+      --ink:        #28130e;
+      --ink-mid:    #6b3d36;
+      --ink-soft:   #a07068;
+      --rule:       #ecd5cc;
+      --rule-strong:#d8b8b0;
+      --dot:        #d8c5bc;
+      --dark:       #28130e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      background-image: radial-gradient(circle, var(--dot) 0.8px, transparent 0.8px);
+      background-size: 22px 22px;
+      background-position: 0 0;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── Nav ──────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.4rem 3rem;
+      background: var(--cream);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    nav.scrolled {
+      border-bottom-color: var(--rule);
+      background: rgba(254,248,242,0.96);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-logo .dot {
+      display: inline-block;
+      width: 9px; height: 9px;
+      background: var(--yellow);
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 4rem;
+      list-style: none;
+      justify-self: center;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 0; height: 1.5px;
+      background: var(--pink-deep);
+      transition: width 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--pink-deep); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      justify-self: end;
+    }
+
+    .nav-menu span {
+      display: block;
+      width: 28px;
+      height: 1.5px;
+      background: var(--ink);
+    }
+
+    .nav-menu span:last-child { width: 18px; }
+
+    /* ── Hero ─────────────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 7rem 3rem 4rem;
+      position: relative;
+    }
+
+    .giant {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      line-height: 0.85;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .hero-giant {
+      font-size: clamp(6rem, 14.5vw, 16rem);
+    }
+
+    .hero-giant .dash {
+      color: var(--pink-deep);
+      font-weight: 800;
+      display: inline-block;
+      transform: translateY(-0.05em);
+    }
+
+    .hero-right {
+      padding-left: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1.5px;
+      background: var(--pink-deep);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .hero-title em { font-style: italic; color: var(--pink-deep); }
+
+    .hero-tagline {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: var(--ink-mid);
+      max-width: 42ch;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .hero-scroll::before {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 1px;
+      background: var(--ink-soft);
+    }
+
+    /* ── Pills ─────────────────────────────────────── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 99px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      align-self: flex-start;
+    }
+
+    .pill-dark { background: var(--ink); color: var(--cream); }
+    .pill-dark:hover { background: var(--pink-deep); }
+
+    .pill-yellow { background: var(--yellow); color: var(--ink); }
+    .pill-yellow:hover { background: #e8b83a; }
+
+    /* ── Section grid (co.bo style) ───────────────── */
+    section.split {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      align-items: start;
+      min-height: 100svh;
+      border-top: 1px solid var(--rule);
+      position: relative;
+    }
+
+    .col-left {
+      padding: 6rem 3rem 6rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .col-right {
+      padding: 6rem 4rem 6rem 2rem;
+      border-left: 1px solid var(--rule);
+    }
+
+    /* Giant section anchor — stacked vertical, NON-sticky */
+    .anchor {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-size: clamp(5rem, 12vw, 13rem);
+    }
+
+    .anchor .dash { color: var(--pink-deep); }
+
+    .anchor-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      font-weight: 500;
+      margin-top: 2rem;
+      max-width: 24ch;
+      line-height: 1.6;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+
+    .anchor-label::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1.5px;
+      background: var(--yellow);
+      margin-top: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    /* Section number tag (small "01" badge) */
+    .sec-num {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--ink);
+      background: var(--yellow);
+      padding: 0.32rem 0.7rem;
+      border-radius: 99px;
+      margin-bottom: 2rem;
+    }
+
+    /* ── About ────────────────────────────────────────── */
+    .about-content { display: flex; flex-direction: column; gap: 2rem; }
+
+    .photo-block {
+      background: var(--ink);
+      aspect-ratio: 4/5;
+      max-width: 340px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .photo-block img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.95) contrast(1.02);
+    }
+
+    .photo-block::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(196,94,122,0.18) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .photo-block::after {
+      content: 'MBBS';
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 3.5rem;
+      color: rgba(254,248,242,0.85);
+      position: absolute;
+      top: 0.6rem;
+      right: 0.9rem;
+      line-height: 1;
+      mix-blend-mode: overlay;
+      z-index: 3;
+    }
+
+    .photo-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1rem 1.2rem;
+      background: linear-gradient(to top, rgba(40,19,14,0.85), transparent);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(254,248,242,0.9);
+      z-index: 3;
+    }
+
+    .bio-name {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .bio-p {
+      font-size: 0.9rem;
+      line-height: 1.85;
+      color: var(--ink-mid);
+      max-width: 52ch;
+    }
+
+    .bio-p em { color: var(--pink-deep); font-style: italic; }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-mid);
+      border-radius: 2px;
+      background: var(--cream);
+    }
+
+    .badge.yellow { background: var(--yellow-lt); border-color: #ecd07a; color: var(--ink); }
+    .badge.pink   { background: var(--pink-lt); border-color: var(--pink); color: var(--pink-deep); }
+
+    /* ── Research card ─────────────────────────────── */
+    .research-card {
+      background: var(--cream);
+      border: 1px solid var(--rule-strong);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .research-kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .research-kicker::before {
+      content: '';
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--pink-deep);
+    }
+
+    .research-h {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 2vw, 1.85rem);
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    .research-desc {
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: var(--ink-mid);
+      border-left: 3px solid var(--yellow);
+      padding-left: 1.2rem;
+    }
+
+    .grant-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--yellow);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 0.55rem 1rem;
+      color: var(--ink);
+      align-self: flex-start;
+    }
+
+    .grant-chip strong { font-weight: 700; }
+
+    .research-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .meta-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .meta-value { font-size: 0.85rem; color: var(--ink); line-height: 1.4; }
+
+    .cert-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    /* ── Publications (blog-card style from reference) ── */
+    .pub-list { display: flex; flex-direction: column; }
+
+    .pub-card {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 2rem;
+      padding: 2.6rem 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+      position: relative;
+      transition: padding-left 0.25s;
+    }
+
+    .pub-card:first-child { padding-top: 0; }
+    .pub-card:last-child  { border-bottom: none; }
+
+    .pub-card:hover { padding-left: 0.5rem; }
+
+    .pub-index {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      line-height: 0.9;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .pub-index .slash { color: var(--pink-deep); font-weight: 700; }
+
+    .pub-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .pub-date {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .pub-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.005em;
+    }
+
+    .pub-excerpt {
+      font-size: 0.84rem;
+      line-height: 1.8;
+      color: var(--ink-mid);
+      max-width: 50ch;
+    }
+
+    .pub-journal {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    /* ── Presentations ────────────────────────────── */
+    .pres-list { display: flex; flex-direction: column; }
+
+    .pres-item {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      align-items: start;
+      gap: 1.5rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--rule);
+      transition: padding-left 0.2s;
+    }
+
+    .pres-item:first-child { border-top: 1px solid var(--rule); }
+    .pres-item:hover { padding-left: 0.5rem; }
+
+    .pres-year {
+      display: inline-block;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--pink-lt);
+      border: 1px solid var(--pink);
+      color: var(--pink-deep);
+      padding: 0.22rem 0.55rem;
+      border-radius: 99px;
+      font-weight: 500;
+      margin-top: 0.3rem;
+    }
+
+    .pres-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .pres-title em { color: var(--pink-deep); }
+
+    .pres-venue {
+      font-size: 0.78rem;
+      color: var(--ink-mid);
+      margin-top: 0.4rem;
+      line-height: 1.5;
+    }
+
+    .pres-arrow {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      opacity: 0.4;
+      transition: all 0.2s;
+      padding-top: 0.4rem;
+    }
+
+    .pres-item:hover .pres-arrow {
+      opacity: 1;
+      color: var(--pink-deep);
+      transform: translate(3px, -3px);
+    }
+
+    /* ── Contact (dark) ──────────────────────────── */
+    section.split.dark {
+      background: var(--dark);
+      background-image: radial-gradient(circle, rgba(236,213,204,0.08) 0.8px, transparent 0.8px);
+      background-size: 22px 22px;
+      border-top: none;
+    }
+
+    section.split.dark .col-right { border-left-color: rgba(236,213,204,0.15); }
+
+    section.split.dark .anchor { color: var(--cream); }
+    section.split.dark .anchor .dash { color: var(--yellow); }
+    section.split.dark .anchor-label { color: rgba(254,248,242,0.6); }
+    section.split.dark .anchor-label::before { background: var(--pink); }
+
+    section.split.dark .sec-num {
+      background: var(--pink);
+      color: var(--ink);
+    }
+
+    .contact-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.45;
+      color: rgba(254,248,242,0.9);
+      margin-bottom: 2.5rem;
+      max-width: 28ch;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.8rem; }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding-bottom: 1.6rem;
+      border-bottom: 1px solid rgba(236,213,204,0.13);
+    }
+
+    .contact-row:last-child { border-bottom: none; }
+
+    .contact-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(254,248,242,0.4);
+      font-weight: 500;
+    }
+
+    .contact-val {
+      font-size: 1rem;
+      color: rgba(254,248,242,0.85);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-val:hover { color: var(--yellow); }
+
+    .affil-list { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.5rem; }
+
+    .affil-line {
+      font-size: 0.82rem;
+      color: rgba(254,248,242,0.5);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .affil-line::before {
+      content: '';
+      display: block;
+      width: 16px; height: 1px;
+      background: var(--pink);
+      flex-shrink: 0;
+    }
+
+    .pill-cream {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 1.8rem;
+      border-radius: 99px;
+      transition: background 0.2s;
+      margin-top: 1.5rem;
+      align-self: flex-start;
+    }
+
+    .pill-cream:hover { background: var(--yellow); }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(236,213,204,0.1);
+      padding: 1.8rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.62rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(254,248,242,0.3);
+    }
+
+    /* ── Animation ────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    .hero-giant   { animation: rise 1s ease 0.05s both; }
+    .hero-right   { animation: rise 1s ease 0.25s both; }
+    .hero-scroll  { animation: rise 1s ease 0.45s both; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── Responsive ───────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1.1rem 1.5rem; grid-template-columns: auto 1fr; }
+      .nav-links { display: none; }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 6rem 1.5rem 4rem;
+        gap: 2.5rem;
+      }
+      .hero-right { padding-left: 0; }
+      .hero-scroll { left: 1.5rem; }
+
+      section.split {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .col-left {
+        padding: 4rem 1.5rem 2rem;
+      }
+
+      .col-right {
+        padding: 1rem 1.5rem 4rem;
+        border-left: none;
+        border-top: 1px solid var(--rule);
+      }
+
+      .pub-card { grid-template-columns: 1fr; gap: 1.5rem; }
+      .pub-img { max-height: 220px; aspect-ratio: 4/3; }
+
+      .research-meta { grid-template-columns: 1fr; }
+
+      .pres-item { grid-template-columns: auto 1fr; }
+      .pres-arrow { display: none; }
+
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ─────────────────────────────────────────── -->
+  <nav id="nav">
+    <a href="#hero" class="nav-logo">
+      pa<span class="dot"></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#presentations">Presentations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-menu" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-giant giant">
+      DR.<br>PARI<span class="dash">—</span><br>NITA
+    </div>
+
+    <div class="hero-right">
+      <div class="eyebrow">Physician · Researcher · Educator</div>
+      <h1 class="hero-title">
+        <em>Brain–Mind Medicine</em><br>
+        at the intersection of<br>
+        Psychiatry &amp; Neurology.
+      </h1>
+      <p class="hero-tagline">
+        MBBS physician and clinical researcher at Beth Israel Deaconess Medical Center, Harvard — developing AI-driven educational tools for the next generation of brain-mind clinicians.
+      </p>
+      <a href="#about" class="pill pill-yellow">Discover &nbsp;↓</a>
+    </div>
+
+    <div class="hero-scroll">Scroll to explore</div>
+  </section>
+
+  <!-- ── About ────────────────────────────────────────── -->
+  <section id="about" class="split">
+    <div class="col-left">
+      <span class="sec-num">01 / Profile</span>
+      <div class="anchor">
+        AB<br>OU<span class="dash">—</span><br>T
+      </div>
+      <div class="anchor-label">Physician background, training &amp; affiliations</div>
+    </div>
+
+    <div class="col-right fade-up">
+      <div class="about-content">
+
+        <div class="photo-block">
+          <img src="parinita.png" alt="Dr. Parinita Aroori" />
+          <div class="photo-label">Dr. Parinita Aroori, MBBS</div>
+        </div>
+
+        <div class="bio-name">Dr. Parinita Aroori</div>
+
+        <p class="bio-p">
+          Parinita Aroori is a physician and emerging researcher whose work bridges psychiatry, neurology, and medical education. She holds an <em>MBBS</em> with First Class Honours from Kalinga Institute of Medical Sciences, India (2018–2024), and is a U.S. citizen currently based in Boston.
+        </p>
+
+        <p class="bio-p">
+          She is a <em>Postdoctoral Research Fellow Intern</em> in the BrainyMinds Lab (PI: Dr. Yelu Zhang) at <em>Beth Israel Deaconess Medical Center</em>, Harvard — where she conducts ABPN-funded research developing AI-driven virtual patient simulations for psychiatry and neurology trainees.
+        </p>
+
+        <p class="bio-p">
+          Earlier in 2026, she served as a Clinical Observer in the <em>Cognitive Neurology Unit (CNU)</em> at BIDMC, and most recently completed a month-long inpatient psychiatry observership at <em>SUNY Upstate Medical University</em>.
+        </p>
+
+        <div class="badges">
+          <span class="badge yellow">ACP Member</span>
+          <span class="badge yellow">APA Member</span>
+          <span class="badge pink">ANPA Applicant</span>
+          <span class="badge">U.S. Citizen</span>
+          <span class="badge">BrainyMinds Lab · BIDMC</span>
+          <span class="badge">SUNY Upstate Observer</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Research ─────────────────────────────────────── -->
+  <section id="research" class="split">
+    <div class="col-left">
+      <span class="sec-num">02 / Funded Work</span>
+      <div class="anchor">
+        RES<span class="dash">—</span><br>EAR<br>CH
+      </div>
+      <div class="anchor-label">Active projects, grants &amp; clinical research</div>
+    </div>
+
+    <div class="col-right fade-up">
+      <div class="research-card">
+        <div class="research-kicker">Active Project · 2026 — Current</div>
+
+        <h3 class="research-h">
+          Advancing Interdisciplinary Education of Complex Brain–Mind Conditions with AI-Driven Virtual Simulations
+        </h3>
+
+        <p class="research-desc">
+          A competency-based AI curriculum to sharpen clinical reasoning in psychiatry and neurology trainees — using virtual patients to simulate rare and diagnostically ambiguous brain-mind conditions that fall at the boundary between specialties.
+        </p>
+
+        <div class="grant-chip">
+          <strong>ABPN Grant</strong> &nbsp;·&nbsp; $57,197 Funded
+        </div>
+
+        <div class="research-meta">
+          <div>
+            <span class="meta-label">Principal Investigator</span>
+            <span class="meta-value">Dr. Yelu Zhang, MD</span>
+          </div>
+          <div>
+            <span class="meta-label">Institution</span>
+            <span class="meta-value">BIDMC, Boston, MA</span>
+          </div>
+          <div>
+            <span class="meta-label">Funding Source</span>
+            <span class="meta-value">American Board of Psychiatry &amp; Neurology</span>
+          </div>
+          <div>
+            <span class="meta-label">Role</span>
+            <span class="meta-value">Research Student</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-row">
+        <span class="badge yellow" style="padding:0.5rem 1rem;">CITI — IRB Certified (Dec 2025)</span>
+        <span class="badge yellow" style="padding:0.5rem 1rem;">IRB Committee Member Trained (Dec 2025)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Publications ──────────────────────────────────── -->
+  <section id="publications" class="split">
+    <div class="col-left">
+      <span class="sec-num">03 / Peer Reviewed</span>
+      <div class="anchor">
+        PUB<br>LIC<span class="dash">—</span><br>ATI<br>ONS
+      </div>
+      <div class="anchor-label">Latest peer-reviewed work &amp; manuscripts in press</div>
+    </div>
+
+    <div class="col-right fade-up">
+      <div class="pub-list">
+
+        <!-- Pub 1 -->
+        <div class="pub-card">
+          <div class="pub-index"><span class="slash">/</span>01</div>
+          <div class="pub-content">
+            <span class="pub-date">2025 · JPRI</span>
+            <h3 class="pub-title">Optimizing migraine therapy: A comparative review of dosage and tolerability of CGRP antagonists</h3>
+            <p class="pub-excerpt">A systematic comparative review of calcitonin gene-related peptide antagonists evaluating dosage regimens, tolerability profiles, and clinical outcomes to guide optimal migraine management.</p>
+            <span class="pub-journal">Journal of Pharmaceutical Research International — Advance Online Publication</span>
+            <a href="#" class="pill pill-dark" style="margin-top:0.5rem;">Discover &nbsp;↓</a>
+          </div>
+        </div>
+
+        <!-- Pub 2 -->
+        <div class="pub-card">
+          <div class="pub-index"><span class="slash">/</span>02</div>
+          <div class="pub-content">
+            <span class="pub-date">Sep, 2025 · Annals of Medicine &amp; Surgery</span>
+            <h3 class="pub-title">Benzene and human health: a comprehensive review of carcinogenic risks, mechanisms, and preventive strategies</h3>
+            <p class="pub-excerpt">An in-depth review of benzene's carcinogenic mechanisms, epidemiological evidence, dose-response relationships, and evidence-based strategies for occupational and environmental exposure prevention.</p>
+            <span class="pub-journal">Annals of Medicine &amp; Surgery — DOI: 10.1097/MS9.0000000000003806</span>
+            <a href="https://doi.org/10.1097/MS9.0000000000003806" class="pill pill-dark" style="margin-top:0.5rem;" target="_blank" rel="noopener">Discover &nbsp;↓</a>
+          </div>
+        </div>
+
+        <!-- Pub 3 -->
+        <div class="pub-card">
+          <div class="pub-index"><span class="slash">/</span>03</div>
+          <div class="pub-content">
+            <span class="pub-date">2026 · In Press</span>
+            <h3 class="pub-title">Nutritional and socioeconomic disparities in gastrointestinal health: an analysis of NHANES data</h3>
+            <p class="pub-excerpt">A large-scale NHANES data analysis examining how diet quality, food allergies, asthma burden, and systemic barriers to care intersect to drive gastrointestinal health inequities.</p>
+            <span class="pub-journal">Journal of Chronic Disease Prevention and Care — In Press</span>
+            <a href="#" class="pill pill-dark" style="margin-top:0.5rem;">Discover &nbsp;↓</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Presentations ─────────────────────────────────── -->
+  <section id="presentations" class="split">
+    <div class="col-left">
+      <span class="sec-num">04 / Conferences</span>
+      <div class="anchor">
+        PRE<br>SEN<span class="dash">—</span><br>TAT<br>IONS
+      </div>
+      <div class="anchor-label">Regional, national &amp; international scientific meetings</div>
+    </div>
+
+    <div class="col-right fade-up">
+      <div class="pres-list">
+
+        <div class="pres-item">
+          <span class="pres-year">2026</span>
+          <div>
+            <div class="pres-title">Defining Shared Competencies in Psychiatry and Neurology Residency Training for the Care of Complex Brain–Mind Disorders</div>
+            <div class="pres-venue">Aroori P, Lizano P, Keshavan M, Sams C, Press D, Perez DL, Zhang Y · <em>Harvard Psychiatry Mysell Day</em> — Boston, MA · March 11, 2026</div>
+          </div>
+          <span class="pres-arrow">↗</span>
+        </div>
+
+        <div class="pres-item">
+          <span class="pres-year">2026</span>
+          <div>
+            <div class="pres-title">The Brain Medicine Pilot: An Interdisciplinary Curriculum for Teaching Complex Brain–Mind Conditions in Psychiatry Residency</div>
+            <div class="pres-venue">Zhang Y, Aroori P, Gunawan A, Vaghasia P, White B, Friedman G, Davidow J · <em>Harvard Psychiatry Mysell Day</em> — Boston, MA · March 11, 2026</div>
+          </div>
+          <span class="pres-arrow">↗</span>
+        </div>
+
+        <div class="pres-item">
+          <span class="pres-year">2026</span>
+          <div>
+            <div class="pres-title">Training Suicide Risk Assessment Skills With AI-Driven Virtual Patients in Psychiatry</div>
+            <div class="pres-venue">Annual Meeting · American Psychiatric Association — San Francisco, CA</div>
+          </div>
+          <span class="pres-arrow">↗</span>
+        </div>
+
+        <div class="pres-item">
+          <span class="pres-year">2026</span>
+          <div>
+            <div class="pres-title">Use of AI-Powered Virtual Patients in Practicing Patient Counselling Skills in Behavioural Neurology &amp; Neuropsychiatry</div>
+            <div class="pres-venue">Annual Meeting · American Neuropsychiatric Association — Providence, RI · March 10, 2026</div>
+          </div>
+          <span class="pres-arrow">↗</span>
+        </div>
+
+        <div class="pres-item">
+          <span class="pres-year">2025</span>
+          <div>
+            <div class="pres-title">Inflammation-Mediated Disruption Causes Discriminate Cutaneous Infectious Morbidity with Seborrheic Dermatitis <em>(Visual Abstract)</em></div>
+            <div class="pres-venue">Brigham &amp; Women's Hospital Dermatology Medical Student Virtual Research Symposium · May 28, 2025</div>
+          </div>
+          <span class="pres-arrow">↗</span>
+        </div>
+
+        <div class="pres-item">
+          <span class="pres-year">2025</span>
+          <div>
+            <div class="pres-title">Clinical and Molecular Effects of a Reduced Starch and Sucrose Diet in Irritable Bowel Syndrome — Systematic Review &amp; Meta-Analysis</div>
+            <div class="pres-venue">American College of Gastroenterology Annual Scientific Meeting — Phoenix, AZ · Oct 2025</div>
+          </div>
+          <span class="pres-arrow">↗</span>
+        </div>
+
+        <div class="pres-item">
+          <span class="pres-year">2025</span>
+          <div>
+            <div class="pres-title">Breathless and Behind: Addressing Medicaid's Shortcomings in Asthma Care Across the U.S.</div>
+            <div class="pres-venue">American Medical Association House of Delegates Annual Poster Showcase — Chicago, IL · June 2025</div>
+          </div>
+          <span class="pres-arrow">↗</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ───────────────────────────────────────── -->
+  <section id="contact" class="split dark">
+    <div class="col-left">
+      <span class="sec-num">05 / Get in Touch</span>
+      <div class="anchor">
+        LET'<span class="dash">—</span><br>S<br>TAL<br>K
+      </div>
+      <div class="anchor-label">Open to collaboration, observership &amp; research conversations</div>
+    </div>
+
+    <div class="col-right fade-up">
+
+      <p class="contact-tagline">
+        <em>Let's connect</em> on brain–mind medicine, AI in medical education, and clinical collaboration.
+      </p>
+
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="contact-label">Work Email</span>
+          <a href="mailto:paroori@bidmc.harvard.edu" class="contact-val">paroori@bidmc.harvard.edu</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Phone</span>
+          <a href="tel:+16692878442" class="contact-val">+1 (669) 287-8442</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Affiliations</span>
+          <div class="affil-list">
+            <span class="affil-line">Beth Israel Deaconess Medical Center, Harvard</span>
+            <span class="affil-line">American College of Physicians</span>
+            <span class="affil-line">American Psychiatric Association</span>
+            <span class="affil-line">American Neuropsychiatric Association</span>
+            <span class="affil-line">Boston University School of Medicine — GMS</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="mailto:paroori@bidmc.harvard.edu" class="pill-cream">Get in Touch &nbsp;→</a>
+
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer>
+    <span>© 2026 Dr. Parinita Aroori, MBBS</span>
+    <span>Boston, MA · paroori@bidmc.harvard.edu</span>
+    <span>Clinical Researcher · Psychiatry &amp; Neurology</span>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
